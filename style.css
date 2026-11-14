@@ -1,0 +1,358 @@
+/* style.css
+
+   ÍNDICE
+   1.  🎨 COLORES (aquí cambias todo)
+   2.  Base
+   3.  Modo oscuro
+   4.  Modo claro (apoyo)
+   5.  Accesibilidad
+   6.  Menú de navegación
+   7.  Botones
+   8.  Habilidades (barras)
+   9.  Inicio (hero, foto y órbita)
+   10. Proyectos
+   11. Experiencia
+   12. Footer
+   13. Animaciones (@keyframes)
+   14. Responsive (max-width: 768px)
+   15. Movimiento reducido
+   16. Menú desplegable en celular
+*/
+
+/* =====================================================
+   1. 🎨 COLORES: CAMBIA SOLO LOS CÓDIGOS (#xxxxxx) DE ESTA SECCIÓN
+   El resto del archivo usa estas variables, no hace falta tocarlo.
+   ===================================================== */
+:root {
+
+  /* ---------- FONDOS Y TEXTO (MODO CLARO) ---------- */
+  --bg-light:      #00CDDE;   /* 🎨 Fondo general de la página (modo claro) */
+  --bg-section:    #d9f8fb;   /* 🎨 Fondo de Proyectos y Contacto (modo claro) */
+  --card-light:    #9fd1ee;   /* 🎨 Fondo de las tarjetas (modo claro) */
+  --text-light:    #095d77;   /* 🎨 Color del texto (modo claro) */
+
+  /* ---------- FONDOS Y TEXTO (MODO OSCURO) ---------- */
+  --bg-dark:       #d85c8c;   /* 🎨 Fondo general de la página (modo oscuro) */
+  --section-dark:  rgba(0, 0, 0, 0.25); /* 🎨 Fondo de Proyectos y Contacto (oscuro) */
+  --card-dark:     rgba(0, 0, 0, 0.25); /* 🎨 Fondo de las tarjetas (modo oscuro) */
+  --text-dark:     #f8deee;   /* 🎨 Color del texto (modo oscuro). Déjalo claro */
+
+  /* ---------- MENÚ ---------- */
+  --nav-light:     #6fc7f0;   /* 🎨 Menú en modo claro */
+  --nav-dark:      #c03760;   /* 🎨 Menú en modo oscuro */
+  --nav-text:      #ffffff;   /* 🎨 Letras del menú */
+  --nav-text-hover:#f3f6f7;   /* 🎨 Letras del menú al pasar el mouse */
+
+  /* ---------- BOTONES Y BARRAS DE HABILIDADES ---------- */
+  --pink:          #86cee4;   /* 🎨 Botones y barras de habilidades */
+  --pink-hover:    #71c6ee;   /* 🎨 Botón al pasar el mouse */
+  --pink-active:   #c12050;   /* 🎨 Botón al hacer clic */
+
+  /* ---------- ICONOS, BORDES Y REDES ---------- */
+  --primary-color: #921746;   /* 🎨 Iconos grandes, bordes de tarjetas, LinkedIn */
+  --github-color:  #212529;   /* 🎨 Icono de GitHub (modo claro) */
+  --info-color:    #008a97;   /* 🎨 Icono de Twitter (modo claro) */
+  --red-dark:      #C12029;   /* 🎨 Icono de Instagram y corazón del footer */
+
+  /* ---------- INICIO (HERO) ---------- */
+  --hero-1:        #82dcff;   /* 🎨 Gradiente animado: color 1 */
+  --hero-2:        #FD828B;   /* 🎨 Gradiente animado: color 2 */
+  --hero-3:        #00CDDE;   /* 🎨 Gradiente animado: color 3 */
+  --hero-4:        #00AEBE;   /* 🎨 Gradiente animado: color 4 */
+  --orbit-icon:    #db3b63;   /* 🎨 Iconos que giran alrededor de la foto */
+  --orbit-bg:      rgba(255, 255, 255, 0.92); /* 🎨 Círculo detrás de esos iconos */
+
+  /* ---------- FOOTER ---------- */
+  --footer-color:  #e081a5;   /* 🎨 Fondo del pie de página */
+
+  /* ---------- FORMULARIO EN MODO OSCURO ---------- */
+  --input-dark:    rgba(0, 0, 0, 0.3); /* 🎨 Fondo de los campos (oscuro) */
+  --input-border:  #00AEBE;   /* 🎨 Borde de los campos (oscuro) */
+}
+
+/* =====================================================
+   2. BASE
+   ===================================================== */
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 70px;
+}
+
+body {
+  background-color: var(--bg-light);
+  color: var(--text-light);
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+section, .card, .navbar, footer {
+  transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+}
+
+/* =====================================================
+   3. MODO OSCURO (--text-dark NO se sobrescribe)
+   ===================================================== */
+body.dark {
+  --bg-light: var(--bg-dark);
+  --text-light: var(--text-dark);
+  background-color: var(--bg-dark);
+  color: var(--text-dark);
+}
+
+body.dark .bg-light { background-color: var(--section-dark) !important; }
+
+body.dark .card {
+  background-color: var(--card-dark);
+  color: var(--text-dark);
+  border-color: var(--primary-color);
+}
+
+body.dark .navbar-brand,
+body.dark .nav-link { color: var(--text-dark) !important; }
+
+body.dark i { color: var(--text-dark); }
+
+body.dark .text-dark,
+body.dark .text-primary,
+body.dark .text-info,
+body.dark .text-danger { color: var(--text-dark) !important; }
+
+body.dark .text-muted { color: #e9f7f9 !important; }
+
+body.dark .form-control {
+  background-color: var(--input-dark);
+  color: var(--text-dark);
+  border-color: var(--input-border);
+}
+
+body.dark .form-control::placeholder { color: #cfeff2; }
+
+body.dark .form-label { color: var(--text-dark); }
+
+body.dark .progress { background-color: rgba(255, 255, 255, 0.3); }
+
+/* =====================================================
+   4. MODO CLARO (colores de apoyo)
+   ===================================================== */
+.bg-light { background-color: var(--bg-section) !important; }
+.card { background-color: var(--card-light); color: var(--text-light); }
+.text-primary { color: var(--primary-color) !important; }
+.text-dark { color: var(--github-color) !important; }
+.text-info { color: var(--info-color) !important; }
+.text-danger { color: var(--red-dark) !important; }
+.border-primary { border-color: var(--primary-color) !important; }
+
+/* =====================================================
+   5. ACCESIBILIDAD
+   ===================================================== */
+a:focus-visible,
+button:focus-visible,
+.form-control:focus-visible {
+  outline: 3px solid #ffc107;   /* 🎨 Contorno amarillo al navegar con teclado */
+  outline-offset: 2px;
+}
+
+/* =====================================================
+   6. MENÚ DE NAVEGACIÓN
+   ===================================================== */
+.navbar,
+.navbar.nav-pink { background-color: var(--nav-light) !important; }
+
+body.dark .navbar,
+body.dark .navbar.nav-pink { background-color: var(--nav-dark) !important; }
+
+.navbar .nav-link { color: var(--nav-text); }
+.navbar .nav-link:hover { color: var(--nav-text-hover); }
+
+.navbar-toggler { border-color: rgba(255, 255, 255, 0.7); }
+
+/* =====================================================
+   7. BOTONES
+   ===================================================== */
+.btn-primary,
+.btn-primary:focus,
+.btn-primary:focus-visible {
+  background-color: var(--pink) !important;
+  border-color: var(--pink) !important;
+  color: #fff !important;
+}
+
+.btn-primary:hover {
+  background-color: var(--pink-hover) !important;
+  border-color: var(--pink-hover) !important;
+  color: #fff !important;
+}
+
+.btn-primary:active {
+  background-color: var(--pink-active) !important;
+  border-color: var(--pink-active) !important;
+}
+
+/* =====================================================
+   8. HABILIDADES (barras)
+   ===================================================== */
+.progress { height: 12px; }
+
+.progress-bar {
+  background-color: var(--pink) !important;
+  background-image: none !important;
+}
+
+/* =====================================================
+   9. INICIO (hero, foto y órbita)
+   ===================================================== */
+.hero {
+  background: linear-gradient(-45deg, var(--hero-1), var(--hero-2), var(--hero-3), var(--hero-4));
+  background-size: 400% 400%;
+  animation: gradientShift 15s ease infinite;
+  color: #fff;
+  padding: 70px 0 20px;
+  overflow: hidden;
+}
+
+.hero h1,
+.hero p { text-shadow: 0 2px 6px rgba(0, 0, 0, 0.35); }
+
+.fade-in-up {
+  opacity: 0;
+  animation: fadeInUp 1.5s ease forwards;
+}
+
+.hero-avatar {
+  position: relative;
+  width: 260px;
+  height: 260px;
+  --r: 175px; /* radio de la órbita */
+}
+
+.hero-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border: 5px solid #fff;   /* 🎨 Borde blanco de la foto */
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+}
+
+.orbit {
+  position: absolute;
+  inset: 0;
+  animation: spin 14s linear infinite;
+}
+
+.float-icon {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 60px;
+  height: 60px;
+  margin: -30px 0 0 -30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: var(--orbit-bg);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25);
+  transform: rotate(var(--a)) translateX(var(--r)) rotate(calc(-1 * var(--a)));
+}
+
+.hero .float-icon i {
+  display: inline-block;
+  font-size: 1.7rem;
+  color: var(--orbit-icon);
+  animation: spin 14s linear infinite reverse; /* mantiene el icono derecho */
+}
+
+body.dark .hero .float-icon i { color: var(--orbit-icon); }
+
+/* =====================================================
+   10. PROYECTOS
+   ===================================================== */
+.project-card {
+  border: 2px solid var(--primary-color);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  animation: heartbeat 3s ease-in-out infinite;
+}
+
+.project-card:hover {
+  animation: none;
+  transform: scale(1.05);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+}
+
+.project-card .card-img-top {
+  height: 200px;
+  object-fit: cover;
+}
+
+/* =====================================================
+   11. EXPERIENCIA
+   ===================================================== */
+.experience-card {
+  border-width: 2px;
+  transition: transform 0.3s ease;
+}
+
+.experience-card:hover { transform: translateY(-5px); }
+
+/* =====================================================
+   12. FOOTER
+   ===================================================== */
+footer.bg-dark { background-color: var(--footer-color) !important; }
+
+/* =====================================================
+   13. ANIMACIONES
+   ===================================================== */
+@keyframes gradientShift {
+  0%   { background-position: 0% 50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes heartbeat {
+  0%, 100% { transform: scale(1); }
+  50%      { transform: scale(1.02); }
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+/* =====================================================
+   14. RESPONSIVE (celulares y tablets)
+   ===================================================== */
+@media (max-width: 768px) {
+  .hero.vh-100 { height: auto !important; min-height: 100vh; padding: 90px 0 40px; }
+  .hero-avatar { width: 180px; height: 180px; --r: 125px; margin: 30px 0; }
+  .float-icon { width: 46px; height: 46px; margin: -23px 0 0 -23px; }
+  .hero .float-icon i { font-size: 1.2rem; }
+  .hero h1 { font-size: 2.2rem; }
+  .project-card .card-img-top { height: 160px; }
+  h2 { font-size: 1.6rem; }
+}
+
+/* =====================================================
+   15. MOVIMIENTO REDUCIDO
+   ===================================================== */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  .fade-in-up { opacity: 1; }
+}
+
+/* =====================================================
+   16. MENÚ DESPLEGABLE EN CELULAR
+   ===================================================== */
+@media (max-width: 991.98px) {
+  .navbar-collapse { padding: 10px 0; }
+  .navbar-collapse .nav-link {
+    color: var(--nav-text) !important;
+    padding: 10px 0;
+  }
+}

@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Yenedid Valdez | Estudiante de Informática y Desarrolladora Web</title>
+  <meta name="description" content="Portafolio de Yenedid Valdez, estudiante de último año de Informática con conocimientos intermedios en HTML, CSS y JavaScript.">
+  <meta name="keywords" content="estudiante informática, html, css, javascript, portafolio, desarrollo web, junior">
+  <meta name="author" content="Yenedid Valdez">
+
+  <!-- Bootstrap 5.3.3 y Font Awesome 6.5.1 (CDN) -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+  <link href="style.css" rel="stylesheet">
+
+</head>
+<body>
+
+  
+  <header>
+    <nav class="navbar navbar-expand-lg navbar-dark nav-pink fixed-top" aria-label="Navegación principal">
+      <div class="container">
+        <a class="navbar-brand" href="#inicio"><i class="fas fa-code"></i> 🐈💻 Yenediid</a>
+
+        <!-- Botón hamburguesa (lo controla script.js) -->
+        <button id="menu-toggle" class="navbar-toggler" type="button"
+                aria-controls="menu" aria-expanded="false" aria-label="Abrir menú">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="menu">
+          <ul class="navbar-nav ms-auto mb-2 mb-lg-0 align-items-lg-center">
+            <li class="nav-item"><a class="nav-link" href="#inicio">Inicio</a></li>
+            <li class="nav-item"><a class="nav-link" href="#sobre-mi">Sobre Mí</a></li>
+            <li class="nav-item"><a class="nav-link" href="#proyectos">Proyectos</a></li>
+            <li class="nav-item"><a class="nav-link" href="#experiencia">Experiencia</a></li>
+            <li class="nav-item"><a class="nav-link" href="#contacto">Contacto</a></li>
+            <!-- 1.1 Botón modo oscuro / claro -->
+            <li class="nav-item ms-lg-3">
+              <button id="theme-toggle" class="btn btn-outline-light" type="button" aria-label="Cambiar entre modo claro y oscuro">
+                <i class="fas fa-moon" id="theme-icon"></i>
+              </button>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section id="inicio" class="hero vh-100 d-flex align-items-center" aria-label="Inicio">
+      <div class="container">
+        <div class="row align-items-center g-5">
+
+          <!-- 2.1 Foto redonda a la izquierda con iconos en órbita -->
+          <div class="col-lg-5 d-flex justify-content-center justify-content-lg-end">
+            <div class="hero-avatar">
+              <img src="https://i.postimg.cc/cHydVTqx/image.png"
+                   alt="Foto de perfil de Yenedid Valdez" class="hero-img rounded-circle">
+              <div class="orbit" aria-hidden="true">
+                <span class="float-icon" style="--a: 0deg;"><i class="fas fa-cat"></i></span>
+                <span class="float-icon" style="--a: 120deg;"><i class="fas fa-desktop"></i></span>
+                <span class="float-icon" style="--a: 240deg;"><i class="fas fa-laptop-code"></i></span>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-7 text-center text-lg-start">
+            <h1 class="display-3 fw-bold fade-in-up">Yenedid Valdez</h1>
+            <p class="lead fade-in-up">Estudiante de Informática | HTML · CSS · JavaScript 💻ㄟ(≧◇≦)ㄏ</p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <section id="sobre-mi" class="py-5" aria-labelledby="titulo-sobre">
+      <div class="container">
+
+        <!-- 3.1 Descripción -->
+        <div class="row justify-content-center">
+          <div class="col-lg-8 text-center">
+            <h2 id="titulo-sobre" class="mb-4"><i class="fas fa-user text-primary"></i> Sobre Mí</h2>
+            <p class="lead">Soy estudiante de último año (6to grado) de Informática en el Politécnico Prof. Víctor Pascual Aguero y estoy a punto de graduarme. Trabajo con HTML, CSS y JavaScript a nivel intermedio y me encanta crear páginas web desde cero, aprender algo nuevo en cada proyecto y mejorar poco a poco. Mi meta es seguir estudiando y convertirme en desarrolladora web profesional 📸.</p>
+          </div>
+        </div>
+
+        <!-- 3.2 Tres columnas con iconos -->
+        <div class="row mt-5 text-center g-4">
+          <div class="col-md-4">
+            <i class="fas fa-laptop-code fa-3x text-primary mb-3"></i>
+            <h5>Aprendiendo Cada Día</h5>
+            <p>Practico con proyectos pequeños, tutoriales y retos para reforzar lo que aprendo en clase.</p>
+          </div>
+          <div class="col-md-4">
+            <i class="fas fa-users fa-3x text-primary mb-3"></i>
+            <h5>Trabajo en Equipo</h5>
+            <p>Participo en proyectos escolares en grupo, compartiendo ideas y repartiendo tareas.</p>
+          </div>
+          <div class="col-md-4">
+            <i class="fas fa-bullseye fa-3x text-primary mb-3"></i>
+            <h5>Metas Claras</h5>
+            <p>Quiero estudiar una carrera de tecnología y llegar a trabajar como desarrolladora web.</p>
+          </div>
+        </div>
+
+        <div class="row justify-content-center mt-5">
+          <div class="col-lg-8">
+            <h3 class="h4 text-center mb-4"><i class="fas fa-chart-line text-primary"></i> Mis Habilidades</h3>
+
+            <div class="mb-3">
+              <div class="d-flex justify-content-between"><span>HTML5</span><span>Intermedio</span></div>
+              <div class="progress" role="progressbar" aria-label="Nivel de HTML5" aria-valuenow="70" aria-valuemin="0" aria-valuemax="100">
+                <div class="progress-bar" style="width: 70%"></div>
+              </div>
+            </div>
+            <div class="mb-3">
+              <div class="d-flex justify-content-between"><span>CSS3</span><span>Intermedio</span></div>
+              <div class="progress" role="progressbar" aria-label="Nivel de CSS3" aria-valuenow="65" aria-valuemin="0" aria-valuemax="100">
+                <div class="progress-bar" style="width: 65%"></div>
+              </div>
+            </div>
+            <div class="mb-3">
+              <div class="d-flex justify-content-between"><span>JavaScript</span><span>Intermedio</span></div>
+              <div class="progress" role="progressbar" aria-label="Nivel de JavaScript" aria-valuenow="55" aria-valuemin="0" aria-valuemax="100">
+                <div class="progress-bar" style="width: 55%"></div>
+              </div>
+            </div>
+            <div class="mb-3">
+              <div class="d-flex justify-content-between"><span>Bootstrap / Git (aprendiendo)</span><span>Básico</span></div>
+              <div class="progress" role="progressbar" aria-label="Nivel de Bootstrap y Git" aria-valuenow="40" aria-valuemin="0" aria-valuemax="100">
+                <div class="progress-bar" style="width: 40%"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <section id="proyectos" class="py-5 bg-light" aria-labelledby="titulo-proyectos">
+      <div class="container">
+        <h2 id="titulo-proyectos" class="text-center mb-5"><i class="fas fa-project-diagram text-primary"></i> Proyectos</h2>
+        <div class="row g-4">
+
+          <!-- 4.1 Proyecto 1 -->
+          <div class="col-md-4">
+            <article class="card project-card h-100">
+              <img src="https://i.postimg.cc/Xq1m07ZB/image.pngclass="card-img-top" alt="E-commerce" loading="lazy">
+              <div class="card-body d-flex flex-column">
+                <h5 class="card-title">Tienda Online So Queiro</h5>
+                <p class="card-text">Página de tienda de moda Lolita hecha con HTML, CSS y Bootstrap, con catálogo de ropa, vestidos y accesorios, y un diseño responsive de estilo romántico y vintage</p>
+                <a href="#proyectos" class="btn btn-primary mt-auto">Ver Proyecto</a>
+              </div>
+            </article>
+          </div>
+
+          <!-- 4.2 Proyecto 2 -->
+          <div class="col-md-4">
+            <article class="card project-card h-100">
+              <img src="https://i.postimg.cc/Mpp0QbFQ/image.pngss="cag-top" alt="Dashboard" loading="lazy">
+              <div class="card-body d-flex flex-column">
+                <h5 class="card-title">Diario Digital My Dear Diary </h5>
+                <p class="card-text">Aplicación en JavaScript para agregar, completar y eliminar tareas, guardando los datos en localStorage.</p>
+                <a href="#proyectos" class="btn btn-primary mt-auto">Ver Proyecto</a>
+              </div>
+            </article>
+          </div>
+
+          <!-- 4.3 Proyecto 3 -->
+          <div class="col-md-4">
+            <article class="card project-card h-100">
+              <img src="https://i.postimg.cc/9fjWkJH4/image.png" class="ard-img-top" alt="App Móvil" loading="lazy">
+              <div class="card-body d-flex flex-column">
+                <h5 class="card-title">Mi Portafolio Web</h5>
+                <p class="card-text">Este mismo sitio: modo oscuro, animaciones CSS, formulario y diseño adaptable a celulares.</p>
+                <a href="#proyectos" class="btn btn-primary mt-auto">Ver Proyecto</a>
+              </div>
+            </article>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <section id="experiencia" class="py-5" aria-labelledby="titulo-experiencia">
+      <div class="container">
+        <h2 id="titulo-experiencia" class="text-center mb-5"><i class="fas fa-briefcase text-primary"></i> Formación y Experiencia</h2>
+        <div class="row g-4">
+
+          <!-- 5.1 Estudios -->
+          <div class="col-md-4">
+            <article class="card experience-card h-100 border-primary text-center p-3">
+              <i class="fas fa-building fa-3x text-primary mb-3"></i>
+              <h5>Bachillerato en Informática</h5>
+              <p>Politécnico Prof. Víctor Pascual Aguero<br>6to grado · Último año (2026). Estudio programación, bases de datos y desarrollo web.</p>
+            </article>
+          </div>
+
+          <!-- 5.2 Proyectos escolares -->
+          <div class="col-md-4">
+            <article class="card experience-card h-100 border-primary text-center p-3">
+              <i class="fas fa-building fa-3x text-primary mb-3"></i>
+              <h5>Proyectos Escolares y Personales</h5>
+              <p>Páginas web, una lista de tareas y mi portafolio. Practico maquetación, diseño responsive e interacciones con JavaScript.</p>
+            </article>
+          </div>
+
+          <!-- 5.3 Autoaprendizaje -->
+          <div class="col-md-4">
+            <article class="card experience-card h-100 border-primary text-center p-3">
+              <i class="fas fa-building fa-3x text-primary mb-3"></i>
+              <h5>Autoaprendizaje</h5>
+              <p>Cursos y tutoriales en línea para reforzar JavaScript, Bootstrap y Git. Siempre buscando mejorar.  (/≧▽≦)/</p>
+            </article>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+   
+    <section id="contacto" class="py-5 bg-light" aria-labelledby="titulo-contacto">
+      <div class="container">
+        <h2 id="titulo-contacto" class="text-center mb-5"><i class="fas fa-envelope text-primary"></i> Contacto</h2>
+
+        <!-- 6.1 Formulario (envío simulado con JS) -->
+        <div class="row justify-content-center">
+          <div class="col-lg-6">
+            <form id="contact-form" aria-label="Formulario de contacto">
+              <div class="mb-3">
+                <label for="nombre" class="form-label">Nombre</label>
+                <input type="text" class="form-control" id="nombre" name="nombre" required>
+              </div>
+              <div class="mb-3">
+                <label for="email" class="form-label">Correo electrónico</label>
+                <input type="email" class="form-control" id="email" name="email" required>
+              </div>
+              <div class="mb-3">
+                <label for="mensaje" class="form-label">Mensaje</label>
+                <textarea class="form-control" id="mensaje" name="mensaje" rows="5" required></textarea>
+              </div>
+              <button type="submit" class="btn btn-primary w-100">Enviar</button>
+            </form>
+          </div>
+        </div>
+
+        <div class="row mt-5">
+          <div class="col text-center">
+            <h5 class="mb-3">Conéctate en Redes</h5>
+            <a href="#" class="mx-2" aria-label="LinkedIn"><i class="fab fa-linkedin fa-2x text-primary"></i></a>
+            <a href="#" class="mx-2" aria-label="GitHub"><i class="fab fa-github fa-2x text-dark"></i></a>
+            <a href="#" class="mx-2" aria-label="Twitter"><i class="fab fa-twitter fa-2x text-info"></i></a>
+            <a href="#https://www.instagram.com/dopamin_star/" class="mx-2" aria-label="Instagram"><i class="fab fa-instagram fa-2x text-danger"></i></a>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="bg-dark text-white py-4 text-center">
+    <p class="mb-0">© 2026 Yenedid Valdez. Hecho con <i class="fas fa-heart text-danger"></i></p>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="script .js"></script>
+</body>
+</html>
