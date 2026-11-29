@@ -70,15 +70,15 @@ document.addEventListener('DOMContentLoaded', function () {
     form.reset();
   });
 });
-  // Complemento: Lightbox para imágenes de proyectos
+
+// Complemento: Lightbox para imágenes de proyectos
 function openLightbox(img) {
     const modalImage = document.getElementById("lightboxImage");
     const modalElement = document.getElementById("imageLightbox");
-  
+
     modalImage.src = img.src;
     modalImage.alt = img.alt;
-  
+
     const modal = bootstrap.Modal.getOrCreateInstance(modalElement);
     modal.show();
 }
-
