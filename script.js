@@ -74,8 +74,8 @@ function openLightbox(img) {
     const modalImage = document.getElementById("lightboxImage");
     const modalElement = document.getElementById("imageLightbox");
 
-   modalImage.src = x.src;
-   modalImage.alt = x.alt;
+   modalImage.src = img.src;
+   modalImage.alt = img.alt;
 
     const modal = bootstrap.Modal.getOrCreateInstance(modalElement);
     modal.show();
