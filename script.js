@@ -113,3 +113,9 @@ portfolioAudio.addEventListener("ended", () => {
     musicIcon.className = "fas fa-play";
     musicToggle.setAttribute("aria-label", "Reproducir música");
 });
+
+// Activar plugin AOS
+AOS.init({
+    duration: 1000,
+    once: true
+});
