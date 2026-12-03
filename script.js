@@ -82,3 +82,30 @@ function openLightbox(img) {
     modal.show();
 }
 
+
+// Reproductor de música
+const portfolioAudio = document.getElementById("portfolioAudio");
+const musicToggle = document.getElementById("musicToggle");
+const musicIcon = document.getElementById("musicIcon");
+
+musicToggle.addEventListener("click", async () => {
+    if (portfolioAudio.paused) {
+        try {
+            await portfolioAudio.play();
+            musicIcon.className = "fas fa-pause";
+            musicToggle.setAttribute("aria-label", "Pausar música");
+        } catch (error) {
+            console.error("No se pudo reproducir el audio:", error);
+        }
+    } else {
+        portfolioAudio.pause();
+        musicIcon.className = "fas fa-play";
+        musicToggle.setAttribute("aria-label", "Reproducir música");
+    }
+});
+
+portfolioAudio.addEventListener("ended", () => {
+    musicIcon.className = "fas fa-play";
+    musicToggle.setAttribute("aria-label", "Reproducir música");
+});
+
