@@ -83,6 +83,7 @@ function openLightbox(img) {
 }
 
 
+
 // Reproductor de música
 const portfolioAudio = document.getElementById("portfolioAudio");
 const musicToggle = document.getElementById("musicToggle");
@@ -95,7 +96,7 @@ musicToggle.addEventListener("click", async () => {
             musicIcon.className = "fas fa-pause";
             musicToggle.setAttribute("aria-label", "Pausar música");
         } catch (error) {
-            console.error("No se pudo reproducir el audio:", error);
+            console.error("Error al reproducir:", error);
         }
     } else {
         portfolioAudio.pause();
@@ -108,4 +109,3 @@ portfolioAudio.addEventListener("ended", () => {
     musicIcon.className = "fas fa-play";
     musicToggle.setAttribute("aria-label", "Reproducir música");
 });
-
