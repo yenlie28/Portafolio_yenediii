@@ -89,6 +89,10 @@ const portfolioAudio = document.getElementById("portfolioAudio");
 const musicToggle = document.getElementById("musicToggle");
 const musicIcon = document.getElementById("musicIcon");
 
+console.log("Audio:", portfolioAudio);
+console.log("Botón:", musicToggle);
+console.log("Icono:", musicIcon);
+
 musicToggle.addEventListener("click", async () => {
     if (portfolioAudio.paused) {
         try {
