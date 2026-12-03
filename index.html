@@ -37,7 +37,10 @@
             <a class="nav-link" href="#diseno-web">Diseño web</a></li>
             <li class="nav-item"><a class="nav-link" href="#experiencia">Experiencia</a></li>
             <li class="nav-item"><a class="nav-link" href="#contacto">Contacto</a></li>
-            <li class="nav-item"><a class="nav-link" href="#musica">Música</a> </li>
+           
+<button id="musicToggle" class="music-toggle"type="button" aria-label="Reproducir música"> <i id="musicIcon" class="fas fa-play"></i>
+</button>
+
             <!-- 1.1 Botón modo oscuro / claro -->
             <li class="nav-item ms-lg-3">
               <button id="theme-toggle" class="btn btn-outline-light" type="button" aria-label="Cambiar entre modo claro y oscuro">
@@ -79,36 +82,6 @@
 
     <section id="sobre-mi" class="py-5" aria-labelledby="titulo-sobre">
       <div class="container">
-
-
-            
-<!-- Sección de música -->
-<section id="musica" class="py-5">
-    <div class="container text-center">
-
-        <h2 class="mb-3">🌷</h2>
-
-        <p class="mb-4">
-            Una melodía para acompañar este pequeño espacio.
-        </p>
-
-        <div class="mx-auto" style="max-width: 350px;">
-            <audio controls class="w-100">
-                <source
-                    src="por lo tanto_tu y yo.mp3"
-                    type="audio/mpeg">
-
-                Tu navegador no puede reproducir este audio.
-            </audio>
-        </div>
-
-        <small class="d-block mt-3">
-            Música instrumental: si-o (ただのCo) —
-            故にユーエンミー
-        </small>
-
-    </div>
-</section>
 
         <!-- 3.1 Descripción -->
         <div class="row justify-content-center">
@@ -414,5 +387,11 @@
     </div>
   </div>
 </div>
+        
+<audio id="portfolioAudio" preload="none">
+    <source src="por%20lo%20tanto_tu%20y%20yo.mp3"
+            type="audio/mpeg">
+</audio>
+
 </body>
 </html>
