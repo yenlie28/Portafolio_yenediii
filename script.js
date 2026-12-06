@@ -119,3 +119,26 @@ AOS.init({
     duration: 1000,
     once: true
 });
+
+
+// Mostrar los detalles de cada proyecto
+const projectDetailsModal = document.getElementById("projectDetailsModal");
+
+projectDetailsModal.addEventListener("show.bs.modal", function (event) {
+    const button = event.relatedTarget;
+
+    document.getElementById("projectDetailsTitle").textContent =
+        button.dataset.title;
+
+    document.getElementById("projectDetailsDate").textContent =
+        button.dataset.date;
+
+    document.getElementById("projectDetailsImage").src =
+        button.dataset.image;
+
+    document.getElementById("projectDetailsDescription").textContent =
+        button.dataset.description;
+
+    document.getElementById("projectDetailsPurpose").textContent =
+        button.dataset.purpose;
+});
