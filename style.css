@@ -389,3 +389,17 @@ footer.bg-dark { background-color: var(--footer-color) !important; }
 #projectDetailsModal .modal-body strong {
     color: #333333;
 }
+
+#projectDetailsModal .modal-content {
+    background-color: #ffffff;
+    color: #333333 !important;
+}
+
+#projectDetailsModal .modal-title,
+#projectDetailsModal .modal-body,
+#projectDetailsModal .modal-body p,
+#projectDetailsModal .modal-body strong,
+#projectDetailsModal .modal-body span {
+    color: #333333 !important;
+}
+
