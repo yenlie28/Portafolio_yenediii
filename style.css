@@ -374,3 +374,18 @@ footer.bg-dark { background-color: var(--footer-color) !important; }
     background: rgba(255,255,255,0.2);
     transform: scale(1.05);
 }
+
+/* Mejorar la lectura de los detalles del proyecto */
+#projectDetailsModal .modal-content {
+    background-color: #ffffff;
+    color: #333333;
+}
+
+#projectDetailsModal .modal-title,
+#projectDetailsModal .modal-body {
+    color: #333333;
+}
+
+#projectDetailsModal .modal-body strong {
+    color: #333333;
+}
