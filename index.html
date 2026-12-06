@@ -164,7 +164,16 @@
               <div class="card-body d-flex flex-column">
                 <h5 class="card-title">Tienda Online So Queiro</h5>
                 <p class="card-text">Página de tienda de moda Lolita hecha con HTML, CSS y Bootstrap, con catálogo de ropa, vestidos y accesorios, y un diseño responsive de estilo romántico y vintage</p>
-                <a href="#proyectos" class="btn btn-primary mt-auto">Ver Proyecto</a>
+              <button type="button" class="btn btn-primary mt-auto"
+  data-bs-toggle="modal"
+  data-bs-target="#projectDetailsModal"
+  data-title="Tienda Online So Queiro"
+  data-date="2024"
+  data-image="https://i.postimg.cc/Xq1m07ZB/image.png"
+  data-description="Tienda online de moda Lolita con un catálogo de ropa, vestidos y accesorios, con un diseño romántico y vintage."
+  data-purpose="Crear una tienda virtual donde se puedan mostrar prendas y accesorios de moda de una manera organizada y atractiva.">
+  Ver Proyecto
+</button>
               </div>
             </article>
           </div>
@@ -176,7 +185,16 @@
               <div class="card-body d-flex flex-column">
                 <h5 class="card-title">Diario Digital My Dear Diary </h5>
                 <p class="card-text">Aplicación en JavaScript para agregar, completar y eliminar tareas, guardando los datos en localStorage.</p>
-                <a href="#proyectos" class="btn btn-primary mt-auto">Ver Proyecto</a>
+            <button type="button" class="btn btn-primary mt-auto"
+  data-bs-toggle="modal"
+  data-bs-target="#projectDetailsModal"
+  data-title="Diario Digital My Dear Diary"
+  data-date="2025"
+  data-image="https://i.postimg.cc/Mpp0QbFQ/image.png"
+  data-description="Aplicación desarrollada con JavaScript para agregar, completar y eliminar tareas, guardando los datos en localStorage."
+  data-purpose="Organizar tareas y ayudar al usuario a llevar un mejor control de sus actividades.">
+  Ver Proyecto
+</button>
               </div>
             </article>
           </div>
@@ -188,7 +206,16 @@
               <div class="card-body d-flex flex-column">
                 <h5 class="card-title">Mi Portafolio Web</h5>
                 <p class="card-text">Este mismo sitio: modo oscuro, animaciones CSS, formulario y diseño adaptable a celulares.</p>
-                <a href="#proyectos" class="btn btn-primary mt-auto">Ver Proyecto</a>
+               <button type="button" class="btn btn-primary mt-auto"
+  data-bs-toggle="modal"
+  data-bs-target="#projectDetailsModal"
+  data-title="Mi Portafolio Web"
+  data-date="2026"
+  data-image="https://i.postimg.cc/9fjWkJH4/image.png"
+  data-description="Página web personal que presenta mis proyectos, conocimientos y formación en Informática. Incluye modo oscuro, animaciones y diseño adaptable."
+  data-purpose="Mostrar mis habilidades y trabajos realizados como estudiante de Informática.">
+  Ver Proyecto
+</button>
               </div>
             </article>
           </div>
@@ -397,6 +424,45 @@
         <img id="lightboxImage" src="" alt="Imagen ampliada del proyecto"
              class="img-fluid rounded">
       </div>
+    </div>
+  </div>
+</div>
+  <!-- Ventana de detalles del proyecto -->
+<div class="modal fade" id="projectDetailsModal" tabindex="-1"
+     aria-labelledby="projectDetailsTitle" aria-hidden="true">
+
+  <div class="modal-dialog modal-lg modal-dialog-centered">
+    <div class="modal-content">
+
+      <div class="modal-header">
+        <h5 class="modal-title" id="projectDetailsTitle">
+          Detalles del proyecto
+        </h5>
+        <button type="button" class="btn-close"
+                data-bs-dismiss="modal"
+                aria-label="Cerrar"></button>
+      </div>
+
+      <div class="modal-body text-center">
+
+        <img id="projectDetailsImage"
+             src=""
+             class="img-fluid rounded mb-4"
+             alt="Imagen del proyecto"
+             style="max-height: 350px; object-fit: contain;">
+
+        <p><strong>Fecha:</strong>
+          <span id="projectDetailsDate"></span>
+        </p>
+
+        <p><strong>¿De qué trata?</strong></p>
+        <p id="projectDetailsDescription"></p>
+
+        <p><strong>Propósito:</strong></p>
+        <p id="projectDetailsPurpose"></p>
+
+      </div>
+
     </div>
   </div>
 </div>
