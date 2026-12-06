@@ -120,25 +120,47 @@ AOS.init({
     once: true
 });
 
-
 // Mostrar los detalles de cada proyecto
-const projectDetailsModal = document.getElementById("projectDetailsModal");
+document.addEventListener("DOMContentLoaded", function () {
 
-projectDetailsModal.addEventListener("show.bs.modal", function (event) {
-    const button = event.relatedTarget;
+    const projectDetailsModal = document.getElementById("projectDetailsModal");
 
-    document.getElementById("projectDetailsTitle").textContent =
-        button.dataset.title;
+    if (!projectDetailsModal) {
+        console.error("No se encontró la ventana de detalles del proyecto");
+        return;
+    }
 
-    document.getElementById("projectDetailsDate").textContent =
-        button.dataset.date;
+    projectDetailsModal.addEventListener("show.bs.modal", function (event) {
 
-    document.getElementById("projectDetailsImage").src =
-        button.dataset.image;
+        const button = event.relatedTarget;
 
-    document.getElementById("projectDetailsDescription").textContent =
-        button.dataset.description;
+        if (!button) {
+            console.error("No se encontró el botón del proyecto");
+            return;
+        }
 
-    document.getElementById("projectDetailsPurpose").textContent =
-        button.dataset.purpose;
+        const card = button.closest(".card");
+        const cardImage = card ? card.querySelector(".card-img-top") : null;
+
+        document.getElementById("projectDetailsTitle").textContent =
+            button.dataset.title || "Detalles del proyecto";
+
+        document.getElementById("projectDetailsDate").textContent =
+            button.dataset.date || "No especificada";
+
+        document.getElementById("projectDetailsDescription").textContent =
+            button.dataset.description || "Descripción no disponible.";
+
+        document.getElementById("projectDetailsPurpose").textContent =
+            button.dataset.purpose || "Propósito no especificado.";
+
+        const projectImage = document.getElementById("projectDetailsImage");
+
+        projectImage.src = cardImage
+            ? cardImage.src
+            : button.dataset.image || "";
+
+        projectImage.alt = button.dataset.title || "Imagen del proyecto";
+    });
+
 });
